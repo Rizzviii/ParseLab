@@ -1,0 +1,19 @@
+# Packaged submission (repository already contains these files)
+Interactive LL1 Parser LMS Submission.zip
+
+# Course submission documents kept locally, not published in the repository
+CC Project Proposal.docx
+CC Project Report.docx
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Microsoft Office temporary files
+~$*.docx
+
+# Test and coverage output
+coverage/
+*.log

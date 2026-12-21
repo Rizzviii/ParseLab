@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ParseLab — Interactive LL(1) Parser</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">Parse<span>Lab</span></a>
+    <div class="topbar-copy">Interactive LL(1) parser & stack visualizer</div>
+    <button id="themeButton" class="icon-button" aria-label="Toggle color theme" title="Toggle color theme">◐</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Compiler Construction • Predictive Parsing</p>
+        <h1>See every decision<br><em>inside the parser.</em></h1>
+        <p class="hero-copy">Enter a grammar, inspect its FIRST and FOLLOW sets, build the predictive table, and walk through the stack one move at a time.</p>
+      </div>
+      <div class="hero-stat" aria-label="LL one definition">
+        <span>LL</span><strong>(1)</strong>
+        <p>Left to right<br>Leftmost derivation<br>One lookahead</p>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Grammar workspace">
+      <article class="panel editor-panel">
+        <div class="panel-heading">
+          <div><span class="step-label">01 — Define</span><h2>Grammar</h2></div>
+          <select id="exampleSelect" aria-label="Load an example grammar">
+            <option value="expression">Expression grammar</option>
+            <option value="nullable">Nullable grammar</option>
+            <option value="conflict">Conflict example</option>
+            <option value="leftRecursive">Left recursion</option>
+          </select>
+        </div>
+        <label for="grammarInput">Productions</label>
+        <textarea id="grammarInput" spellcheck="false" aria-describedby="grammarHelp"></textarea>
+        <p id="grammarHelp" class="hint">One rule per line. Use <code>|</code> for alternatives and <code>ε</code> for empty. Symbols should be separated by spaces.</p>
+        <label for="stringInput">Input tokens</label>
+        <div class="input-row">
+          <input id="stringInput" type="text" autocomplete="off" placeholder="id + id * id">
+          <button id="analyzeButton" class="primary-button">Analyze & prepare <span>→</span></button>
+        </div>
+        <div id="messages" class="messages" role="alert" aria-live="polite"></div>
+      </article>
+
+      <article class="panel sets-panel">
+        <div class="panel-heading">
+          <div><span class="step-label">02 — Inspect</span><h2>Grammar analysis</h2></div>
+          <span id="grammarBadge" class="badge neutral">Not analyzed</span>
+        </div>
+        <div class="meta-strip">
+          <div><span>Start symbol</span><strong id="startSymbol">—</strong></div>
+          <div><span>Non-terminals</span><strong id="nonterminalCount">—</strong></div>
+          <div><span>Terminals</span><strong id="terminalCount">—</strong></div>
+        </div>
+        <div class="sets-grid">
+          <div><h3>FIRST</h3><div id="firstSets" class="set-list empty-state">Analyze a grammar to begin.</div></div>
+          <div><h3>FOLLOW</h3><div id="followSets" class="set-list empty-state">Sets will appear here.</div></div>
+        </div>
+        <div id="warnings" class="warnings"></div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-heading">
+        <div><span class="step-label">03 — Construct</span><h2>Predictive parsing table</h2></div>
+        <div class="legend"><span><i class="dot filled"></i> Production</span><span><i class="dot conflict"></i> Conflict</span></div>
+      </div>
+      <div id="tableWrap" class="table-wrap empty-state">The LL(1) table will be generated after analysis.</div>
+    </section>
+
+    <section class="panel simulator-panel">
+      <div class="panel-heading">
+        <div><span class="step-label">04 — Simulate</span><h2>Stack visualization</h2></div>
+        <span id="stepCounter" class="step-counter">Step — / —</span>
+      </div>
+
+      <div id="simulationEmpty" class="simulation-empty">Prepare a valid LL(1) grammar to unlock the simulation.</div>
+      <div id="simulation" class="simulation" hidden>
+        <div class="state-grid">
+          <div class="state-card stack-card"><span class="state-title">Stack <small>← top</small></span><div id="stackView" class="token-row"></div></div>
+          <div class="state-card"><span class="state-title">Remaining input <small>lookahead first</small></span><div id="inputView" class="token-row"></div></div>
+          <div class="lookahead-card"><span>Lookahead</span><strong id="lookaheadView">—</strong></div>
+        </div>
+        <div id="actionCard" class="action-card">
+          <span id="actionType" class="action-type">Ready</span>
+          <div><strong id="actionTitle">Parser prepared</strong><p id="actionExplanation"></p></div>
+          <div id="operationView" class="operation-view" aria-label="Stack changes"></div>
+        </div>
+        <div class="controls">
+          <button id="previousButton" class="secondary-button">← Previous</button>
+          <button id="resetButton" class="secondary-button">↺ Reset</button>
+          <button id="nextButton" class="primary-button">Next step →</button>
+        </div>
+        <div class="timeline-wrap">
+          <h3>Complete trace</h3>
+          <div class="trace-table-wrap"><table class="trace-table"><thead><tr><th>#</th><th>Stack</th><th>Input</th><th>Action</th></tr></thead><tbody id="traceBody"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>ParseLab</span><p>Built for learning predictive parsing, one stack operation at a time.</p></footer>
+  <script src="js/ll1.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
